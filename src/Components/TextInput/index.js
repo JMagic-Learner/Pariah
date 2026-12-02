@@ -6,6 +6,8 @@ export const TextInput = ({
   placeholder = "",
   className = "",
   onClick,
+  readOnly,
+  title,
 }) => (
   <input
     className={classNames(
@@ -16,6 +18,8 @@ export const TextInput = ({
     onChange={(e) => onChange(e.target.value)}
     placeholder={placeholder}
     onClick={onClick}
+    readOnly={readOnly}
+    title={title}
   />
 );
 

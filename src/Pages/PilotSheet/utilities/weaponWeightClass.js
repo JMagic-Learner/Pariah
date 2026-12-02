@@ -1,16 +1,10 @@
-import { UPGRADES } from "../../../Data/UpgradeArray";
-import { parseMCU } from "./parseMCU";
+import { effectiveRowTonnage } from "./ballisticAfficionado";
 
-const findUpgrade = (name) => UPGRADES.find((u) => u.name === name);
-
-const upgradeTon = (name) => {
-  const upgrade = name ? findUpgrade(name) : null;
-  return upgrade ? parseMCU(upgrade.ton) : 0;
-};
-
-export const getWeaponWeightClass = (row) => {
-  const totalTonnage =
-    parseMCU(row.tonnage) + upgradeTon(row.upgrade1) + upgradeTon(row.upgrade2);
+// Weight class from the weapon's full tonnage: its own tonnage plus upgrades
+// (e.g. Lightweight Barrel −2), with Ballistic Afficionado's reduction when
+// the pilot has that trait — the same number the Tonnage box shows.
+export const getWeaponWeightClass = (row, ballisticAfficionado = false) => {
+  const totalTonnage = effectiveRowTonnage(row, ballisticAfficionado);
   if (totalTonnage <= 2) return "[LIGHT]";
   if (totalTonnage <= 5) return "[MEDIUM]";
   return "[HEAVY]";

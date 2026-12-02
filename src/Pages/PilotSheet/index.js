@@ -168,6 +168,8 @@ const PilotSheetPanel = ({ slotIndex }) => {
     purgedArmorFor,
     totalTonnage,
     isFeatherweight,
+    hasBallisticAfficionado,
+    hasBeamSpecialist,
   } = usePilotDerivedStats({
     traits,
     baseEquip,
@@ -694,6 +696,8 @@ const PilotSheetPanel = ({ slotIndex }) => {
                   key={i}
                   row={row}
                   isWeapon={!!lookupWeaponInfo(row.name)}
+                  ballisticAfficionado={hasBallisticAfficionado}
+                  beamSpecialist={hasBeamSpecialist}
                   detailsLabel="Notes"
                   onChange={(f, v) => updateBaseEquip(i, f, v)}
                   onNameClick={() =>
@@ -739,6 +743,8 @@ const PilotSheetPanel = ({ slotIndex }) => {
                       key={i}
                       row={row}
                       isWeapon={!!lookupWeaponInfo(row.name)}
+                      ballisticAfficionado={hasBallisticAfficionado}
+                      beamSpecialist={hasBeamSpecialist}
                       onChange={(f, v) => updateBaseEquip(i, f, v)}
                       onNameClick={() =>
                         openEquipPopup((fields) => {
@@ -797,6 +803,8 @@ const PilotSheetPanel = ({ slotIndex }) => {
                   key={i}
                   row={row}
                   isWeapon={!!lookupWeaponInfo(row.name)}
+                  ballisticAfficionado={hasBallisticAfficionado}
+                  beamSpecialist={hasBeamSpecialist}
                   detailsLabel="Effects"
                   onChange={(f, v) => updateAddlEquip(i, f, v)}
                   onNameClick={() =>
@@ -868,6 +876,8 @@ const PilotSheetPanel = ({ slotIndex }) => {
                       key={i}
                       row={row}
                       isWeapon={!!lookupWeaponInfo(row.name)}
+                      ballisticAfficionado={hasBallisticAfficionado}
+                      beamSpecialist={hasBeamSpecialist}
                       onChange={(f, v) => updateAddlEquip(i, f, v)}
                       onNameClick={() =>
                         openEquipPopup((fields) => {

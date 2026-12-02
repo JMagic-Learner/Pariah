@@ -23,6 +23,8 @@ export const EquipmentDetailsModal = ({
   scavengerToggle,
   used,
   onToggleUsed,
+  tonnageOverride,
+  froOverride,
 }) => {
   const isMobile = useMediaQuery("(max-width: 600px)");
   const [kwDialog, setKwDialog] = useState(null);
@@ -120,17 +122,25 @@ export const EquipmentDetailsModal = ({
               Passive/Active FRO
             </label>
             <TextInput
-              value={row.fro}
+              value={froOverride ? froOverride.value : row.fro}
               onChange={(v) => onChange("fro", v)}
-              className="tc w-100"
+              readOnly={!!froOverride}
+              title={froOverride?.title}
+              className={classNames("tc w-100", {
+                "dark-green fw7 bg-washed-green": froOverride,
+              })}
             />
           </div>
           <div className="flex-auto">
             <label className="db f7 fw6 gray mb1">Tonnage</label>
             <TextInput
-              value={row.tonnage}
+              value={tonnageOverride ? tonnageOverride.value : row.tonnage}
               onChange={(v) => onChange("tonnage", v)}
-              className="tc w-100"
+              readOnly={!!tonnageOverride}
+              title={tonnageOverride?.title}
+              className={classNames("tc w-100", {
+                "dark-green fw7 bg-washed-green": tonnageOverride,
+              })}
             />
           </div>
         </div>

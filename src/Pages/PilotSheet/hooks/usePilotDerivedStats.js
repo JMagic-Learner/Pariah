@@ -4,6 +4,11 @@ import { SUPPORT_POOL } from "../../../Data/SupportPool";
 import { RANGED } from "../../../Data/RangedWeaponsArray";
 import { MELEE } from "../../../Data/MeleeWeaponsArray";
 import { UPGRADES } from "../../../Data/UpgradeArray";
+import {
+  BALLISTIC_TRAIT,
+  effectiveRowTonnage,
+} from "../utilities/ballisticAfficionado";
+import { BEAM_SPECIALIST_TRAIT } from "../utilities/beamSpecialist";
 
 const upgradeStatFor = (row, key) =>
   [row.upgrade1, row.upgrade2].reduce((sum, name) => {
@@ -81,6 +86,8 @@ export const usePilotDerivedStats = ({
   const brawlerTraitCount = traits.filter((t) => t === "Brawler").length;
   const pilotingTraitCount = traits.filter((t) => t === "Piloting").length;
   const hasWarcriminal = traits.some((t) => t === "War Criminal");
+  const hasBallisticAfficionado = traits.some((t) => t === BALLISTIC_TRAIT);
+  const hasBeamSpecialist = traits.some((t) => t === BEAM_SPECIALIST_TRAIT);
 
   const gsBonus =
     gunneryTraitCount +
@@ -127,9 +134,7 @@ export const usePilotDerivedStats = ({
   const countEquipped = (match) =>
     baseEquip.filter((row, i) => match(row.name) && !soldBase[i]).length +
     addlEquip.filter((row, i) => match(row.name) && !soldAddl[i]).length;
-  const efrCount = countEquipped(
-    (name) => name === "Enhanced Fusion Reactors",
-  );
+  const efrCount = countEquipped((name) => name === "Enhanced Fusion Reactors");
   // Helium-3 Fuel Tank (Torso / Left Arm / Right Arm / Left Leg / Right Leg)
   const heliumCount = countEquipped((name) =>
     (name || "").startsWith("Helium-3 Fuel Tank"),
@@ -199,20 +204,17 @@ export const usePilotDerivedStats = ({
     };
   };
 
+  // Row tonnage + upgrades, with Ballistic Afficionado applied (see helper).
+  const rowTonnage = (row) => effectiveRowTonnage(row, hasBallisticAfficionado);
+
   const totalTonnage = Math.max(
     0,
     baseEquip.reduce(
-      (sum, row, i) =>
-        sum +
-        (soldBase[i] ? 0 : parseMCU(row.tonnage) + upgradeStatFor(row, "ton")),
+      (sum, row, i) => sum + (soldBase[i] ? 0 : rowTonnage(row)),
       0,
     ) +
       addlEquip.reduce(
-        (sum, row, i) =>
-          sum +
-          (soldAddl[i]
-            ? 0
-            : parseMCU(row.tonnage) + upgradeStatFor(row, "ton")),
+        (sum, row, i) => sum + (soldAddl[i] ? 0 : rowTonnage(row)),
         0,
       ) -
       purgeArmorTonnageSavings,
@@ -234,6 +236,8 @@ export const usePilotDerivedStats = ({
     hasGrypsVet,
     hasHonorable,
     hasWarcriminal,
+    hasBallisticAfficionado,
+    hasBeamSpecialist,
     gunneryTraitCount,
     brawlerTraitCount,
     pilotingTraitCount,
