@@ -67,7 +67,7 @@ export const TRAITS = [
   { name: "Brawler", cost: 2, effect: "Gain +1 to Brawl (Stackable)." },
   {
     name: "Brawler (ECOA)",
-    cost: 2,
+    cost: 0,
     effect: "Gain +1 to Brawl (Stackable).",
   },
   {
