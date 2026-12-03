@@ -111,7 +111,7 @@ export const TRAITS = [
       "THe [PILOT] may not exchange for a faction bonus that gives a free trait.",
   },
   {
-    name: "Cross Discipline (AEUG only)",
+    name: "Cross Discipline (AEUG)",
     cost: 1,
     effect:
       "When obtaining faction bonuses, this [PILOT] may exchange one subfaction bonus for another subfaction's.",
