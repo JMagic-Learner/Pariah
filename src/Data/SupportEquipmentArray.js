@@ -20,7 +20,7 @@ export const SUPPORT = [
   {
     name: "ALICE System",
     loc: "Torso",
-    ton: 4,
+    ton: 3,
     pfro: "1 PFRO",
     qty: 1,
     mcu: 50,

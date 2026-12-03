@@ -82,9 +82,18 @@ export const usePilotDerivedStats = ({
     addlEquip.some((row, i) => row.name === "Purgable Armor" && !soldAddl[i]);
   const hasGrypsVet = traits.some((t) => t === "Gryps War Veteran (REZEON)");
   const hasHonorable = traits.some((t) => t === "Honorable");
-  const gunneryTraitCount = traits.filter((t) => t === "Gunnery").length;
-  const brawlerTraitCount = traits.filter((t) => t === "Brawler").length;
-  const pilotingTraitCount = traits.filter((t) => t === "Piloting").length;
+  // Purchased stat traits. The free ECOA versions ("Gunnery (ECOA)", ...)
+  // give the same +1 but are counted separately so they don't block the
+  // ALICE System bonus, which only excludes *purchased* traits.
+  const purchasedGunnery = traits.filter((t) => t === "Gunnery").length;
+  const purchasedBrawler = traits.filter((t) => t === "Brawler").length;
+  const purchasedPiloting = traits.filter((t) => t === "Piloting").length;
+  const gunneryTraitCount =
+    purchasedGunnery + traits.filter((t) => t === "Gunnery (ECOA)").length;
+  const brawlerTraitCount =
+    purchasedBrawler + traits.filter((t) => t === "Brawler (ECOA)").length;
+  const pilotingTraitCount =
+    purchasedPiloting + traits.filter((t) => t === "Piloting (ECOA)").length;
   const hasWarcriminal = traits.some((t) => t === "War Criminal");
   const hasBallisticAfficionado = traits.some((t) => t === BALLISTIC_TRAIT);
   const hasBeamSpecialist = traits.some((t) => t === BEAM_SPECIALIST_TRAIT);
@@ -100,8 +109,8 @@ export const usePilotDerivedStats = ({
     );
   const aliceBonus =
     hasAliceSystem &&
-    gunneryTraitCount === 0 &&
-    brawlerTraitCount === 0 &&
+    purchasedGunnery === 0 &&
+    purchasedBrawler === 0 &&
     !hasNewtype &&
     !hasCyberNewtype
       ? 1

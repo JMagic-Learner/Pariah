@@ -36,7 +36,7 @@ export const FACTIONS = [
           },
           {
             title: "ECOA SPEC OPS",
-            text: "Pilots may obtain the first [GUNNERY] trait or [PILOTING] trait for 0 trait cost. Any subsequent purchases of either pilot trait will have normal trait costs",
+            text: "Pilots may obtain the first [GUNNERY], [BRAWLER] or [PILOTING] trait for 0 trait cost. Any subsequent purchases of either pilot trait will have normal trait costs",
           },
         ],
       },
