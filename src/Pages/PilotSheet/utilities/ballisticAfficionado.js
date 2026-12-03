@@ -45,21 +45,29 @@ export const effectiveRowTonnage = (row, hasTrait) => {
     : total;
 };
 
-// What a row's Tonnage box should show when Ballistic Afficionado changes it:
-// { value, title } with the adjusted tonnage, or null to show the typed value.
+// What a row's Tonnage box should show when its tonnage is adjusted, by
+// weapon upgrades (Heavy Barrel +4, Lightweight Barrel −2, ...) and/or
+// Ballistic Afficionado: { value, title }, or null to show the typed value.
 // The box goes read-only while this applies; the typed value stays stored as
-// the base so the reduction is never applied twice.
-export const ballisticTonnageOverride = (row, hasTrait, sold) => {
-  if (!hasTrait || sold || !isBallisticWeapon(row.name)) return null;
+// the base so nothing is ever applied twice.
+export const weaponTonnageOverride = (row, hasTrait, sold) => {
+  if (sold) return null;
   const base = parseMCU(row.tonnage);
-  const value = effectiveRowTonnage(row, true);
+  const value = effectiveRowTonnage(row, hasTrait);
   if (value === base) return null;
-  const upgrades = upgradeTonnage(row);
-  return {
-    value: String(value),
-    title:
-      `Base ${base} ton` +
-      (upgrades ? `, upgrades ${upgrades > 0 ? "+" : ""}${upgrades}` : "") +
-      `, Ballistic Afficionado −2 (min 1) = ${value} ton`,
-  };
+  const parts = [`Base ${base} ton`];
+  [row.upgrade1, row.upgrade2].forEach((name) => {
+    const upgrade = name ? UPGRADES.find((u) => u.name === name) : null;
+    const ton = upgrade ? parseMCU(upgrade.ton) : 0;
+    if (ton) {
+      parts.push(
+        `${name.replace(/^Upgrade:/, "")} ${ton > 0 ? "+" : ""}${ton}`,
+      );
+    }
+  });
+  const withoutTrait = base + upgradeTonnage(row);
+  if (value !== withoutTrait) {
+    parts.push("Ballistic Afficionado −2 (min 1)");
+  }
+  return { value: String(value), title: `${parts.join(", ")} = ${value} ton` };
 };

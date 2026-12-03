@@ -62,7 +62,7 @@ export const SUPPORT = [
   {
     name: "Command Interface",
     loc: "Head/Torso",
-    ton: 4,
+    ton: 3,
     pfro: "1 PFRO",
     qty: 1,
     mcu: 50,

@@ -7,7 +7,7 @@ import { WeaponUpgradeSelects } from "./WeaponUpgradeSelects";
 import { getWeaponWeightClass } from "../utilities/weaponWeightClass";
 import {
   isBeamWeapon,
-  ballisticTonnageOverride,
+  weaponTonnageOverride,
 } from "../utilities/ballisticAfficionado";
 import { beamSpecialistFroOverride } from "../utilities/beamSpecialist";
 
@@ -32,10 +32,11 @@ export const MobileEquipRow = ({
   const [showUpgrades, setShowUpgrades] = useState(
     () => !!(row.upgrade1 || row.upgrade2),
   );
-  // Ballistic Afficionado: flag Beam weapons, show reduced weapon tonnage.
+  // Ballistic Afficionado flags Beam weapons. The Tonnage box shows the
+  // weapon's adjusted tonnage (upgrades and/or Ballistic Afficionado).
   const beamNotAllowed =
     ballisticAfficionado && !sold && isBeamWeapon(row.name);
-  const tonnageOverride = ballisticTonnageOverride(
+  const tonnageOverride = weaponTonnageOverride(
     row,
     ballisticAfficionado,
     sold,

@@ -66,6 +66,11 @@ export const TRAITS = [
   },
   { name: "Brawler", cost: 2, effect: "Gain +1 to Brawl (Stackable)." },
   {
+    name: "Brawler (ECOA only)",
+    cost: 2,
+    effect: "Gain +1 to Brawl (Stackable).",
+  },
+  {
     name: "Buzz Saw",
     cost: 2,
     effect:
@@ -99,6 +104,14 @@ export const TRAITS = [
   },
   {
     name: "Cross Discipline",
+    cost: 1,
+    effect:
+      "When obtaining faction bonuses, this [PILOT] may exchange one subfaction bonus for another subfaction's.",
+    restrictions:
+      "THe [PILOT] may not exchange for a faction bonus that gives a free trait.",
+  },
+  {
+    name: "Cross Discipline (AEUG only)",
     cost: 1,
     effect:
       "When obtaining faction bonuses, this [PILOT] may exchange one subfaction bonus for another subfaction's.",
@@ -215,6 +228,11 @@ export const TRAITS = [
       "When declaring [SIMULTANEOUS ATTACK], the [PILOT] may now nominate up to four ranged weapons to fire instead of two. In addition, [MOUNTED] weapons are now eligible for [REACTIVE ATTACKS]",
   },
   { name: "Gunnery", cost: 2, effect: "Increase Gunnery by 1 (Stackable)." },
+  {
+    name: "Gunnery (ECOA only)",
+    cost: 0,
+    effect: "Increase Gunnery by 1 (Stackable).",
+  },
   {
     name: "Hawkeye",
     cost: 1,
@@ -347,6 +365,11 @@ export const TRAITS = [
       "This [PILOT] can reduce its own initiative result to 0 at end of the initiative phase. Despite being the lowest initiative, this [PILOT] is always the first MSU to declare attacks during the Shooting Phase. IF multiple [PILOT]s have the Patient pilot trait, roll off to determine activation order.",
   },
   { name: "Piloting", cost: 2, effect: "Increase Piloting by 1 (Stackable)." },
+  {
+    name: "Piloting (ECOA only)",
+    cost: 0,
+    effect: "Increase Piloting by 1 (Stackable).",
+  },
   {
     name: "Pugilist",
     cost: 1,

@@ -871,7 +871,7 @@ export const ZEON_PRESETS = [
           name: "Command Interface",
           mcuCost: "FREE",
           fro: "1 (PASSIVE)",
-          tonnage: "4",
+          tonnage: "3",
           notes:
             "All friendly MSU (including itself) within 8 inches receives a +1 modifier to PS",
         },

@@ -89,8 +89,27 @@ export const usePilotDerivedStats = ({
   const hasBallisticAfficionado = traits.some((t) => t === BALLISTIC_TRAIT);
   const hasBeamSpecialist = traits.some((t) => t === BEAM_SPECIALIST_TRAIT);
 
+  // ALICE System (also "GUND Format (Alice System)"): +1 Gunnery and +1 Brawl,
+  // but only if the pilot did not purchase Brawl/Gunnery/Newtype traits.
+  const hasAliceSystem =
+    baseEquip.some(
+      (row, i) => /alice system/i.test(row.name || "") && !soldBase[i],
+    ) ||
+    addlEquip.some(
+      (row, i) => /alice system/i.test(row.name || "") && !soldAddl[i],
+    );
+  const aliceBonus =
+    hasAliceSystem &&
+    gunneryTraitCount === 0 &&
+    brawlerTraitCount === 0 &&
+    !hasNewtype &&
+    !hasCyberNewtype
+      ? 1
+      : 0;
+
   const gsBonus =
     gunneryTraitCount +
+    aliceBonus +
     (hasNewtype
       ? (newtypeChoice1 === "gs" ? 1 : 0) + (newtypeChoice2 === "gs" ? 1 : 0)
       : 0) +
@@ -105,6 +124,7 @@ export const usePilotDerivedStats = ({
       : 0);
   const brBonus =
     brawlerTraitCount +
+    aliceBonus +
     (hasNewtype
       ? (newtypeChoice1 === "br" ? 1 : 0) + (newtypeChoice2 === "br" ? 1 : 0)
       : 0) +
@@ -238,6 +258,8 @@ export const usePilotDerivedStats = ({
     hasWarcriminal,
     hasBallisticAfficionado,
     hasBeamSpecialist,
+    hasAliceSystem,
+    aliceBonus,
     gunneryTraitCount,
     brawlerTraitCount,
     pilotingTraitCount,
