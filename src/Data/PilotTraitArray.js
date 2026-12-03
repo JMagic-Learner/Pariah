@@ -66,7 +66,7 @@ export const TRAITS = [
   },
   { name: "Brawler", cost: 2, effect: "Gain +1 to Brawl (Stackable)." },
   {
-    name: "Brawler (ECOA only)",
+    name: "Brawler (ECOA)",
     cost: 2,
     effect: "Gain +1 to Brawl (Stackable).",
   },
@@ -229,7 +229,7 @@ export const TRAITS = [
   },
   { name: "Gunnery", cost: 2, effect: "Increase Gunnery by 1 (Stackable)." },
   {
-    name: "Gunnery (ECOA only)",
+    name: "Gunnery (ECOA)",
     cost: 0,
     effect: "Increase Gunnery by 1 (Stackable).",
   },
@@ -366,7 +366,7 @@ export const TRAITS = [
   },
   { name: "Piloting", cost: 2, effect: "Increase Piloting by 1 (Stackable)." },
   {
-    name: "Piloting (ECOA only)",
+    name: "Piloting (ECOA)",
     cost: 0,
     effect: "Increase Piloting by 1 (Stackable).",
   },
