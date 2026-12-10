@@ -431,6 +431,18 @@ export const FORCE_LIST_FACTIONS = [
         equipment:
           "Beam Rifle, Beam Saber, Shield, Beam Pistol x2, [TRANSFORMABLE]",
       },
+       {
+        msu: "MSA-005 Methuss",
+        mcu: 250,
+        move: '7"',
+        armor: 25,
+        fro: 8,
+        tonnage: 35,
+        year: "0088",
+        faction: "EF",
+        equipment:
+          "Beam Rifle [Precise + Silver Bullet], Beam Cannon [Inbuilt] x 2, Beam Cannnon x2, Beam Saber x4, ALICE System, Quasi Psycommu System",
+      },
       {
         msu: "MSN-00100 Hyaku Shiki",
         mcu: 155,
